@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c32">
+<title>Feliz Navidad, Marcos 💚</title>
+<style>
+:root{--green:#183c32;--deep:#102b25;--cream:#fff8e9;--gold:#d8b979;--red:#9f4b4b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#31594b,#102b25 70%);font-family:Georgia,serif;color:var(--cream);padding:24px 14px 40px}
+header{text-align:center;max-width:720px;margin:12px auto 26px}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#e5c98e}
+h1{font-size:clamp(32px,8vw,52px);font-weight:normal;margin:12px 0 8px;color:#fff4d9}
+header p{font:14px/1.6 Arial,sans-serif;color:#e8e1d2;margin:0 auto;max-width:460px}
+.rules{max-width:520px;margin:18px auto 0;padding:15px 18px;border:1px solid #d8b97988;border-radius:14px;background:#ffffff0d;text-align:left}.rules h2{font:16px Georgia,serif;color:#f5dfb3;margin:0 0 9px}.rules p{font:13px/1.55 Arial,sans-serif;color:#eee7d9;margin:6px 0}.progress-wrap{max-width:520px;margin:20px auto 0;font:12px Arial,sans-serif;color:#e8e1d2}
+.track{height:5px;border-radius:8px;background:#ffffff25;margin-top:8px;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .25s}
+.grid{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{min-width:0}.door{width:100%;aspect-ratio:1/1;border:1px solid #d8b979aa;border-radius:13px;background:linear-gradient(145deg,#285244,#17392f);color:#f8e9c5;box-shadow:0 5px 13px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .15s,background .15s}
+.door:active{transform:scale(.96)}.door.opened{background:linear-gradient(145deg,#8a6740,#5d472f);border-color:#f1d59b}
+.number{font:bold clamp(20px,5vw,30px) Arial,sans-serif}.door-title{font-size:17px;color:var(--gold)}
+.content{grid-column:1/-1;background:var(--cream);color:#26352d;border-radius:18px;padding:22px;margin:8px 0 14px;box-shadow:0 12px 30px #0005;animation:appear .2s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.day-label{font:11px Arial,sans-serif;letter-spacing:3px;color:#967343}h2{font-size:26px;font-weight:normal;margin:8px 0 12px;color:#244638}
+.content p{font-size:16px;line-height:1.65;white-space:pre-line}.media-placeholder{border:1px dashed #b49b70;background:#f4ecd9;border-radius:12px;padding:17px;text-align:center;margin:18px 0;font:13px/1.5 Arial,sans-serif;color:#5a594b}.symbol{font-size:30px;margin-bottom:7px}.media-placeholder p{font:12px/1.5 Arial,sans-serif;margin:6px 0 0}
+.real-media{margin:18px 0;text-align:center}.real-media img,.real-media video{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:12px;background:#172b24}.real-media figcaption{font:12px Arial,sans-serif;color:#796b55;margin-top:8px}.close{border:0;background:#244638;color:white;border-radius:20px;padding:10px 18px;font:13px Arial,sans-serif;cursor:pointer}
+footer{text-align:center;margin:28px auto 0;color:#d9d0bb;font:12px Arial,sans-serif}
+@media(max-width:390px){.grid{gap:7px}.door{border-radius:10px}.content{padding:18px}}
+</style></head>
+<body>
+<header><div class="kicker">Una sorpresa para ti</div><h1>Feliz Navidad, Marcos 💚</h1>
+<p>Hay 25 ventanitas preparadas para ti. Cada día tiene su propia sorpresa. 💚</p>
+<div class="rules" aria-label="Reglas del calendario">
+  <h2>Unas pequeñas reglas</h2>
+  <p><b>1.</b> Solo puedes abrir una ventanita cada día: la que corresponda a ese día.</p>
+  <p><b>2.</b> Cada vez que abras una ventanita, aparecerá un aviso.</p>
+  <p><b>3.</b> Tienes que quererme mucho. 💚</p>
+</div>
+<div id="notice" role="status" aria-live="polite" style="font:13px Arial,sans-serif;color:#f5dfb3;margin:12px auto 0;min-height:18px"></div><div class="progress-wrap"><span id="count">0 de 25 sorpresas abiertas</span><div class="track"><div class="bar" id="bar"></div></div></div></header>
+<main class="grid">
+    <article class="day" data-day="1">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-1">
+        <span class="number">01</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-1" hidden>
+        <div class="day-label">DÍA 1</div><h2>Un comienzo bonito</h2><p>Quería que diciembre tuviera un rinconcito especial para ti. Así que aquí tienes 25 pequeñas sorpresas, una por cada día.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="2">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-2">
+        <span class="number">02</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-2" hidden>
+        <div class="day-label">DÍA 2</div><h2>Una de esas cosas</h2><p>Hay personas que, sin hacer demasiado ruido, consiguen hacer que un día normal sea bastante mejor. Tú eres una de ellas.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="3">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-3">
+        <span class="number">03</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-3" hidden>
+        <div class="day-label">DÍA 3</div><h2>Un recuerdo</h2><p>Ojalá pudiera guardar algunos momentos en un bote para volver a ellos cuando me diera la gana. Este calendario es un poquito eso.</p><figure class="real-media"><img loading="lazy" src="media/1000083932.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="4">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-4">
+        <span class="number">04</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-4" hidden>
+        <div class="day-label">DÍA 4</div><h2>Una sonrisa</h2><p>Espero que hoy encuentres algún motivo para sonreír. Y si no aparece, aquí tienes uno pequeñito.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="5">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-5">
+        <span class="number">05</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-5" hidden>
+        <div class="day-label">DÍA 5</div><h2>Una verdad</h2><p>Me gusta tu forma de ser, tus tonterías y esos detalles tuyos que quizá ni siquiera sabes que se notan.</p><figure class="real-media"><video controls playsinline preload="metadata"><source src="media/VID-20251004-WA0000.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>Un recuerdo en movimiento 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="6">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-6">
+        <span class="number">06</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-6" hidden>
+        <div class="day-label">DÍA 6</div><h2>Un ratito</h2><p>No hace falta que pase nada extraordinario para que un momento sea especial. A veces basta con compartirlo.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="7">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-7">
+        <span class="number">07</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-7" hidden>
+        <div class="day-label">DÍA 7</div><h2>Una foto para guardar</h2><p>Hay recuerdos que merecen quedarse un poquito más. Esta ventanita está reservada para uno de ellos.</p><figure class="real-media"><img loading="lazy" src="media/1000083774.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="8">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-8">
+        <span class="number">08</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-8" hidden>
+        <div class="day-label">DÍA 8</div><h2>Gracias</h2><p>Gracias por las conversaciones, por las risas y por todos esos ratitos que, de una manera u otra, se quedan conmigo.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="9">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-9">
+        <span class="number">09</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-9" hidden>
+        <div class="day-label">DÍA 9</div><h2>Una pequeña pausa</h2><p>Para un momento, respira y acuérdate de que también mereces días tranquilos y cosas bonitas.</p><figure class="real-media"><img loading="lazy" src="media/1000083771.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="10">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-10">
+        <span class="number">10</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-10" hidden>
+        <div class="day-label">DÍA 10</div><h2>Un vídeo</h2><p>Hay momentos que en una foto no caben. Por eso esta sorpresa guarda un huequito para un vídeo.</p><figure class="real-media"><video controls playsinline preload="metadata"><source src="media/1000052692.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>Un recuerdo en movimiento 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="11">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-11">
+        <span class="number">11</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-11" hidden>
+        <div class="day-label">DÍA 11</div><h2>Algo que admiro</h2><p>Admiro muchas cosas de ti, pero sobre todo esa manera tan tuya de ser tú, incluso en los días complicados.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="12">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-12">
+        <span class="number">12</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-12" hidden>
+        <div class="day-label">DÍA 12</div><h2>Una tontería nuestra</h2><p>Las tonterías pequeñas a veces terminan siendo los recuerdos que más gracia nos hacen. Nunca pierdas esa parte de ti.</p><figure class="real-media"><img loading="lazy" src="media/1000083770.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="13">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-13">
+        <span class="number">13</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-13" hidden>
+        <div class="day-label">DÍA 13</div><h2>Un deseo</h2><p>Ojalá te pasen cosas bonitas, de esas que llegan sin avisar y te arreglan un día entero.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="14">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-14">
+        <span class="number">14</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-14" hidden>
+        <div class="day-label">DÍA 14</div><h2>Un recuerdo en movimiento</h2><p>Esta casilla es para volver a ver un momento y recordar por qué merece la pena guardarlo.</p><figure class="real-media"><video controls playsinline preload="metadata"><source src="media/1000045421.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>Un recuerdo en movimiento 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="15">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-15">
+        <span class="number">15</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-15" hidden>
+        <div class="day-label">DÍA 15</div><h2>Un mensaje</h2><p>No siempre encuentro las palabras perfectas, pero sí tengo claro que hay personas a las que merece la pena dedicarles unas cuantas.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="16">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-16">
+        <span class="number">16</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-16" hidden>
+        <div class="day-label">DÍA 16</div><h2>Un detalle</h2><p>Que nunca te falten motivos para ilusionarte, gente que te cuide bien y momentos en los que puedas ser feliz sin darle tantas vueltas.</p><figure class="real-media"><img loading="lazy" src="media/1000083772.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="17">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-17">
+        <span class="number">17</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-17" hidden>
+        <div class="day-label">DÍA 17</div><h2>Una foto más</h2><p>Otra pequeña cápsula de recuerdos. Porque hay instantes que merecen tener su propio espacio.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="18">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-18">
+        <span class="number">18</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-18" hidden>
+        <div class="day-label">DÍA 18</div><h2>De corazón</h2><p>Me alegra que formes parte de mi vida. No hace falta adornarlo mucho más: simplemente es verdad.</p><figure class="real-media"><img loading="lazy" src="media/1000083773.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="19">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-19">
+        <span class="number">19</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-19" hidden>
+        <div class="day-label">DÍA 19</div><h2>Un vídeo especial</h2><p>Dale al play cuando quieras y disfruta de este pequeño recuerdo.</p><figure class="real-media"><video controls playsinline preload="metadata"><source src="media/1000046544.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>Un recuerdo en movimiento 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="20">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-20">
+        <span class="number">20</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-20" hidden>
+        <div class="day-label">DÍA 20</div><h2>Casi Navidad</h2><p>Ya queda poquito. Espero que estas pequeñas sorpresas te hayan sacado alguna sonrisa durante el camino.</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="21">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-21">
+        <span class="number">21</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-21" hidden>
+        <div class="day-label">DÍA 21</div><h2>Una cosa que quería decirte</h2><p>Eres alguien importante para mí. Te deseo cosas buenas hoy, mañana y todos los días que vengan.</p><figure class="real-media"><img loading="lazy" src="media/1000083775.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="22">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-22">
+        <span class="number">22</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-22" hidden>
+        <div class="day-label">DÍA 22</div><h2>Un recuerdo favorito</h2><p>Hay momentos que se quedan contigo aunque pasen los días. Esta ventanita es para uno de esos.</p><figure class="real-media"><video controls playsinline preload="metadata"><source src="media/1000039593.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>Un recuerdo en movimiento 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="23">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-23">
+        <span class="number">23</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-23" hidden>
+        <div class="day-label">DÍA 23</div><h2>Un abrazo en palabras</h2><p>Si hoy necesitas un descanso del mundo, ojalá encuentres un lugar tranquilo, una canción que te guste y un motivo para estar bien.</p><figure class="real-media"><img loading="lazy" src="media/1000083776.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="24">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-24">
+        <span class="number">24</span><span class="door-title">✦</span>
+      </button>
+      <section class="content" id="content-24" hidden>
+        <div class="day-label">DÍA 24</div><h2>La víspera</h2><p>Mañana llega la última casilla. Guarda un poquito de curiosidad, que la he dejado para el final.</p><figure class="real-media"><img loading="lazy" src="media/1000083777.webp" alt="Recuerdo en fotografía"><figcaption>Un recuerdo para guardar 💚</figcaption></figure></div>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article>
+
+    <article class="day" data-day="25">
+      <button class="door" type="button" aria-expanded="false" aria-controls="content-25">
+        <span class="number">25</span><span class="door-title">🎄</span>
+      </button>
+      <section class="content" id="content-25" hidden>
+        <div class="day-label">DÍA 25</div><h2>feliz navidad marcos</h2><p>feliz navidad marcos. Espero que hoy tengas un día precioso, que te rías mucho y que estés rodeado de cosas y personas que te hagan bien. Quería prepararte algo que pudieras abrir poquito a poco, para regalarte 25 detalles y recordarte lo mucho que te aprecio. Gracias por ser como eres, por cada conversación, cada risa y cada recuerdo. Ojalá la vida te devuelva multiplicado todo lo bonito que das. Y, sobre todo, no dejes nunca de ser tú. 💚</p>
+        <button class="close" type="button">Cerrar</button>
+      </section>
+    </article></main>
+<footer>Hecho con mucho cariño 💚</footer>
+<script>
+const doors=[...document.querySelectorAll('.door')], count=document.getElementById('count'),bar=document.getElementById('bar'),notice=document.getElementById('notice');
+const storageKey='calendario-marcos-ventanitas-v2';
+let openedDays={};
+try{openedDays=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(e){openedDays={};}
+function update(){const n=Object.keys(openedDays).length;count.textContent=n+' de 25 sorpresas abiertas';bar.style.width=(n/25*100)+'%';}
+function today(){const now=new Date();return {day:now.getDate(),month:now.getMonth()+1};}
+doors.forEach(btn=>btn.addEventListener('click',()=>{
+  const content=document.getElementById(btn.getAttribute('aria-controls'));
+  const opening=content.hidden;
+  if(!opening){content.hidden=true;btn.setAttribute('aria-expanded','false');return;}
+  const current=today(), requested=Number(btn.closest('.day').dataset.day);
+  if(current.month!==12 || current.day<1 || current.day>25){notice.textContent='Este calendario se abre del 1 al 25 de diciembre. 💚';return;}
+  if(requested!==current.day){notice.textContent=requested>current.day?'Esta ventanita todavía no toca. Podrás abrirla cuando llegue su día. 💚':'Solo puedes abrir la ventanita que corresponde al día de hoy. 💚';return;}
+  document.querySelectorAll('.content').forEach(c=>c.hidden=true);
+  doors.forEach(b=>b.setAttribute('aria-expanded','false'));
+  content.hidden=false;
+  btn.classList.add('opened');
+  btn.setAttribute('aria-expanded','true');
+  openedDays[String(requested)]=true;
+  try{localStorage.setItem(storageKey,JSON.stringify(openedDays));}catch(e){}
+  update();
+  notice.textContent='¡Has abierto la ventanita del día '+String(requested).padStart(2,'0')+'! 💚';
+  content.scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
+document.querySelectorAll('.close').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.closest('.content');c.hidden=true;const d=document.querySelector('[aria-controls="'+c.id+'"]');d.setAttribute('aria-expanded','false')}));
+update();
+for(const btn of doors){const d=Number(btn.closest('.day').dataset.day);if(openedDays[String(d)])btn.classList.add('opened');}
+</script></body></html>
